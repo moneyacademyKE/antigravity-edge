@@ -7,3 +7,4 @@
 
 ## Edge AI Inference
 - **Swarm Inference**: Integrating `@cloudflare/ai` (`env.AI`) natively into the Edge Worker transforms the IDE into a global swarm. Inference happens closest to the user without external round-trips to vendor APIs like OpenAI or Anthropic, ensuring extreme low latency for "Vibe Coding".
+- **Mixture of Experts (MoE)**: By migrating to models like Gemma 4 26B (A4B), we leverage massive context windows (256k) and deep reasoning ("thinking" modes) while only activating a fraction of the parameters (4B) at the edge, perfectly balancing Power and Speed.

@@ -13,7 +13,7 @@ describe('Skill Registry AI Integration', () => {
         const result = await executeSkill('distill', env, 'function foo() { return true; }');
 
         // Red Phase expectations: executeSkill should format the prompt and call AI.run
-        expect(mockAI.run).toHaveBeenCalledWith('@cf/meta/llama-3-8b-instruct', expect.any(Object));
+        expect(mockAI.run).toHaveBeenCalledWith('@cf/google/gemma-4-26b-a4b', expect.any(Object));
         expect(result).toBe('[MOCK_AI_RESPONSE]: Successfully distilled.');
     });
 });

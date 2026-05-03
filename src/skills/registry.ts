@@ -7,7 +7,7 @@
 
 export type Skill = (env: any, input: string) => Promise<string>;
 
-const MODEL = '@cf/meta/llama-3-8b-instruct';
+const MODEL = '@cf/google/gemma-4-26b-a4b';
 
 /**
  * DRY helper to invoke the LLM on the edge.
