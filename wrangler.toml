@@ -1,0 +1,16 @@
+name = "antigravity-edge"
+compatibility_date = "2024-04-03"
+
+# Bind a KV Namespace for AaronDB-Edge to use as the Fractal Memory
+[[kv_namespaces]]
+binding = "AARONDB_KV"
+id = "mock-id-for-dev"
+
+# Bind Cloudflare AI for Edge-Native Inference
+[ai]
+binding = "AI"
+
+[vars]
+# Used for the global agent configuration
+AGENT_NAME = "Antigravity Edge"
+MODE = "SME"

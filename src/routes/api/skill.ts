@@ -22,7 +22,7 @@ export async function POST({ request, env }: APIEvent) {
     const memory = new FractalMemory(env);
 
     // Execute the skill dynamically (Rich Hickey: Composition of pure functions)
-    const result = await executeSkill(skillName, 'global-context', input);
+    const result = await executeSkill(skillName, env, input);
 
     // Record the learning to the Fractal DB
     await memory.updateLearning(`skill-execution:${skillName}`, `Executed at ${new Date().toISOString()} returning ${result}`);

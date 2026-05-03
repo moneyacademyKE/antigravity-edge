@@ -9,3 +9,6 @@ Skills are implemented as HTTP API routes (`src/routes/api/skill.ts`).
 2. **Context**: Environment variables (like the KV binding) are injected by the Cloudflare runtime.
 3. **Output**: A JSON response representing the transformation.
 This isolates side effects and ensures skills can be executed headlessly by other agents or Webhooks.
+
+## Edge Inference Pattern
+Rather than constructing complex local HTTP clients to talk to LLMs, the Cloudflare Worker runtime natively injects the `env.AI` binding. We wrap this in an `invokeLLM` pure function that takes a system prompt (representing the "Skill") and the user input. This pattern radically simplifies API composition—turning prompting into standard function calls.

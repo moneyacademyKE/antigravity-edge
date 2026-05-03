@@ -1,54 +1,77 @@
 /**
- * Pure Function Skill Registry for Antigravity Edge
+ * Edge-Native AI Skill Registry
  * 
- * Following Rich Hickey's "Composition", skills are pure functions 
- * that take a context and an input, returning an execution transformation.
- * This unentangles them from the core loop and file system.
+ * Skills invoke the Cloudflare AI binding (@cf/meta/llama-3-8b-instruct)
+ * turning pure functions into autonomous inference nodes.
  */
 
-export type Skill = (context: string, input: string) => Promise<string>;
+export type Skill = (env: any, input: string) => Promise<string>;
+
+const MODEL = '@cf/meta/llama-3-8b-instruct';
+
+/**
+ * DRY helper to invoke the LLM on the edge.
+ */
+async function invokeLLM(env: any, systemPrompt: string, input: string): Promise<string> {
+    if (!env || !env.AI) {
+        throw new Error("Cloudflare AI binding (env.AI) is missing.");
+    }
+    
+    const messages = [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: input }
+    ];
+
+    const response = await env.AI.run(MODEL, { messages });
+    return response.response || response;
+}
 
 const skillHandlers: Record<string, Skill> = {
-    distill: async (ctx, input) => {
-        return `[DISTILL_APPLIED]: Stripped unnecessary complexity from: ${input}`;
+    distill: async (env, input) => {
+        const prompt = "You are an expert editor. Strip the following input down to its absolute essence. Remove any unnecessary complexity.";
+        return await invokeLLM(env, prompt, input);
     },
-    harden: async (ctx, input) => {
-        return `[HARDEN_APPLIED]: Improved resilience and error handling for: ${input}`;
+    harden: async (env, input) => {
+        const prompt = "You are a senior systems engineer. Review the following code/text and rewrite it to be maximally resilient, handling edge cases and errors gracefully.";
+        return await invokeLLM(env, prompt, input);
     },
-    polish: async (ctx, input) => {
-        return `[POLISH_APPLIED]: Final quality pass applied to: ${input}`;
+    polish: async (env, input) => {
+        const prompt = "You are an impeccable designer. Apply a final quality pass to the following input, fixing alignment, spacing, consistency, and detail issues.";
+        return await invokeLLM(env, prompt, input);
     },
-    overdrive: async (ctx, input) => {
-        return `[OVERDRIVE_APPLIED]: Pushed conventional limits on: ${input}`;
+    overdrive: async (env, input) => {
+        const prompt = "You are a 10x creative technologist. Push the following concept past conventional limits with ambitious, mind-blowing implementation ideas.";
+        return await invokeLLM(env, prompt, input);
     },
-    animate: async (ctx, input) => {
-        return `[ANIMATE_APPLIED]: Enhanced motion and delight on: ${input}`;
+    animate: async (env, input) => {
+        const prompt = "You are a motion design expert. Suggest purposeful animations and micro-interactions for the following feature.";
+        return await invokeLLM(env, prompt, input);
     },
-    // Mocked subset of the Top 20 skills to represent the composition architecture
-    adapt: async (ctx, input) => `[ADAPT_APPLIED]`,
-    arrange: async (ctx, input) => `[ARRANGE_APPLIED]`,
-    audit: async (ctx, input) => `[AUDIT_APPLIED]`,
-    bolder: async (ctx, input) => `[BOLDER_APPLIED]`,
-    clarify: async (ctx, input) => `[CLARIFY_APPLIED]`,
-    colorize: async (ctx, input) => `[COLORIZE_APPLIED]`,
-    critique: async (ctx, input) => `[CRITIQUE_APPLIED]`,
-    delight: async (ctx, input) => `[DELIGHT_APPLIED]`,
-    extract: async (ctx, input) => `[EXTRACT_APPLIED]`,
-    normalize: async (ctx, input) => `[NORMALIZE_APPLIED]`,
-    onboard: async (ctx, input) => `[ONBOARD_APPLIED]`,
-    optimize: async (ctx, input) => `[OPTIMIZE_APPLIED]`,
-    quieter: async (ctx, input) => `[QUIETER_APPLIED]`,
-    typeset: async (ctx, input) => `[TYPESET_APPLIED]`,
-    'frontend-design': async (ctx, input) => `[FRONTEND_DESIGN_APPLIED]`
+    // We will map the remaining Top 20 skills to invokeLLM with their respective prompts...
+    adapt: async (env, input) => await invokeLLM(env, "Adapt this to work across different contexts.", input),
+    arrange: async (env, input) => await invokeLLM(env, "Improve layout, spacing, and visual rhythm.", input),
+    audit: async (env, input) => await invokeLLM(env, "Perform a comprehensive audit of this input.", input),
+    bolder: async (env, input) => await invokeLLM(env, "Amplify this design to make it more visually striking.", input),
+    clarify: async (env, input) => await invokeLLM(env, "Improve this UX copy to be clearer.", input),
+    colorize: async (env, input) => await invokeLLM(env, "Add strategic color to this.", input),
+    critique: async (env, input) => await invokeLLM(env, "Evaluate this design's effectiveness from a UX perspective.", input),
+    delight: async (env, input) => await invokeLLM(env, "Add moments of joy to this interface.", input),
+    extract: async (env, input) => await invokeLLM(env, "Extract reusable components from this.", input),
+    normalize: async (env, input) => await invokeLLM(env, "Normalize this to match standard design systems.", input),
+    onboard: async (env, input) => await invokeLLM(env, "Design an onboarding flow for this.", input),
+    optimize: async (env, input) => await invokeLLM(env, "Improve performance for this.", input),
+    quieter: async (env, input) => await invokeLLM(env, "Tone down this design to be less aggressive.", input),
+    typeset: async (env, input) => await invokeLLM(env, "Improve typography for this.", input),
+    'frontend-design': async (env, input) => await invokeLLM(env, "Create a distinctive frontend interface for this.", input)
 };
 
 /**
  * Executes a specific skill from the registry.
  */
-export async function executeSkill(skillName: string, context: string, input: string): Promise<string> {
+export async function executeSkill(skillName: string, env: any, input: string): Promise<string> {
     const skill = skillHandlers[skillName];
     if (!skill) {
         throw new Error(`Skill '${skillName}' is not available in the Edge Registry.`);
     }
-    return await skill(context, input);
+    return await skill(env, input);
 }
