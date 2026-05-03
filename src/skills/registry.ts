@@ -106,6 +106,23 @@ const skillHandlers: Record<string, Skill> = {
     'frontend-design': async (env, input) => {
         const prompt = "You are an elite frontend developer and UI/UX designer. Create distinctive, production-grade frontend interfaces with high design quality for the following request. Generate creative, polished code that aggressively avoids generic AI aesthetics. Use HTML/Tailwind/React/SolidJS appropriately.";
         return await invokeLLM(env, prompt, input);
+    },
+    browse: async (env, input) => {
+        if (!env.BROWSER_HARNESS) {
+            throw new Error("BROWSER_HARNESS Durable Object binding is missing.");
+        }
+        
+        // Use a consistent ID for the browser session (could be per-user in a real app)
+        const id = env.BROWSER_HARNESS.idFromName("global-harness");
+        const stub = env.BROWSER_HARNESS.get(id);
+        
+        const response = await stub.fetch("http://harness/browse", {
+            method: "POST",
+            body: JSON.stringify({ goal: input })
+        });
+        
+        const data = await response.json();
+        return `Browser Swarm Initiated. Goal: ${data.goal}. Live View active in dashboard.`;
     }
 };
 

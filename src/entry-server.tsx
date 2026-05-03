@@ -1,5 +1,9 @@
 // @refresh reload
 import { createHandler, StartServer } from "@solidjs/start/server";
+import { BrowserHarness } from "./harness";
+export { BrowserHarness };
+
+console.log("Harness Registry Active:", BrowserHarness.name);
 
 export default createHandler(() => (
   <StartServer

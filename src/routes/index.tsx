@@ -23,6 +23,7 @@ const SKILLS = [
   { id: "quieter", name: "Quieter", desc: "Minimalist tone-down", icon: "🤫" },
   { id: "typeset", name: "Typeset", desc: "Typography polish", icon: "🔡" },
   { id: "frontend-design", name: "Frontend Design", desc: "Production-grade interfaces", icon: "💻" },
+  { id: "browse", name: "Browse", desc: "Autonomous web navigation", icon: "🌐" },
 ];
 
 export default function Home() {
@@ -30,9 +31,27 @@ export default function Home() {
   const [output, setOutput] = createSignal("System ready. Select a skill to begin execution.");
   const [status, setStatus] = createSignal("idle");
   const [activeSkill, setActiveSkill] = createSignal("");
+  const [liveViewImg, setLiveViewImg] = createSignal<string | null>(null);
+
+  const connectHarness = () => {
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    const ws = new WebSocket(`${protocol}//${window.location.host}/api/harness/ws`);
+    
+    ws.binaryType = "blob";
+    ws.onmessage = async (event) => {
+      if (event.data instanceof Blob) {
+        const url = URL.createObjectURL(event.data);
+        setLiveViewImg(url);
+      }
+    };
+  };
 
   const triggerSkill = async (skillId: string) => {
     if (status() === "running") return;
+    
+    if (skillId === "browse") {
+      connectHarness();
+    }
     
     setStatus("running");
     setActiveSkill(skillId);
@@ -115,6 +134,16 @@ export default function Home() {
         <div class="console">
           <pre style="white-space: pre-wrap; margin: 0;">{output()}</pre>
         </div>
+
+        {liveViewImg() && (
+          <div style="margin-top: 1rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--accent-primary); background: black;">
+            <div style="background: var(--accent-primary); color: black; font-size: 0.6rem; font-weight: 800; padding: 0.2rem 0.5rem; display: flex; justify-content: space-between;">
+              <span>LIVE VIEW [EDGE-REMOTE]</span>
+              <span>60 FPS</span>
+            </div>
+            <img src={liveViewImg()!} style="width: 100%; display: block;" />
+          </div>
+        )}
 
         <div style="margin-top: 0.5rem;">
           <label style="font-size: 0.7rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Input Context</label>

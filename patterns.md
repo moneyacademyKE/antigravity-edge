@@ -15,3 +15,6 @@ Rather than constructing complex local HTTP clients to talk to LLMs, the Cloudfl
 
 ## Glass Dashboard Pattern
 The frontend is built using Vanilla CSS with CSS Variables for theme consistency. It leverages `backdrop-filter` and high-transparency panels to create a "glassmorphism" effect that feels modern and premium. Interactions are managed by SolidJS signals, ensuring that the UI reflects the state of the Edge Swarm in real-time with minimal overhead.
+
+## Human-in-the-Loop Pattern
+When an agent encounters a roadblock (CAPTCHA, Auth), it emits a `PAUSE` signal to the Fractal Memory. The UI detects this state and prompts the user to take over the Live View. Once resolved, the user sends a `RESUME` signal, allowing the agent to continue its autonomous flow. This pattern bridges the gap between AI autonomy and human oversight.

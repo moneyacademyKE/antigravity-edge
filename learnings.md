@@ -12,3 +12,7 @@
 ## Frontend & Composition
 - **Isomorphic Routing**: Using SolidStart v1 with Vinxi allows us to treat the UI and the AI Swarm as a single, unified codebase. The API routes and UI components share types and logic, drastically reducing "accidental complexity".
 - **Nitro Adapters**: Deploying to `cloudflare_module` ensures that our entire dashboard is compiled into a single V8 isolate script, maximizing deployment speed and minimizing worker startup latency.
+
+## Browser Run (The Harness)
+- **Browser Run over Local Chrome**: Using Cloudflare's Browser Run (formerly Browser Rendering) eliminates the need for managing local browser instances. The browser becomes a "Compute Resource" that we connect to via CDP (Chrome DevTools Protocol).
+- **Agentic Navigation**: Frameworks like Stagehand allow the agent to reason about a UI's intention rather than relying on brittle CSS selectors. This is the key to a self-healing browser harness.
