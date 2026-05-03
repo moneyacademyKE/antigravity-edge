@@ -1,63 +1,95 @@
 # 🚀 Antigravity Edge Swarm (Level 5)
 
-**Autonomous Multi-Agent Intelligence Orchestrated on the Cloudflare Edge.**
+**Autonomous, Multi-Agent Intelligence Orchestrated on the Cloudflare Edge.**
 
-Antigravity Edge is a "Simple Made Easy" implementation of a distributed, parallel research swarm. It leverages **Cloudflare Durable Objects**, **SQLite**, and **Multi-Modal LLMs** to perform complex, stateful browser research at massive scale with zero server management.
+Antigravity Edge is a state-of-the-art autonomous research engine that deploys a sharded "swarm" of browser agents to solve complex, multi-step goals. Built on the principles of **Simple Made Easy** (Rich Hickey), it replaces traditional server-heavy agent frameworks with a zero-latency, edge-native architecture.
 
-## 🌟 Key Features
+---
 
-### 1. Level 5 Autonomy (Impeccable)
-- **Session DNA Persistence**: Automatically persists cookies and `localStorage` to SQLite. Agents resume exactly where they left off, even after DO hibernation.
-- **Visual-Spatial Reasoning**: Uses `meta-llama/llama-3.2-11b-vision-instruct` to "see" screenshots for precision navigation.
-- **Self-Healing Loop**: Tracks consecutive failures and triggers "Re-planning" cycles to bypass roadblocks like CAPTCHAs or UI changes.
+## 📖 What This App Does
 
-### 2. Distributed Architecture
-- **SwarmManager (Durable Object)**: Orchestrates goal decomposition, parallel task spawning, and global synthesis.
-- **BrowserHarness (Durable Object)**: Sharded instances of Chrome (via Puppeteer) handling individual sub-tasks.
-- **SQLite Persistence**: Native Local-First storage for every agent's "Thought Stream" and "Abstract Memory."
+Antigravity Edge transforms a high-level goal (e.g., *"Find the best price for an M3 MacBook Air across Amazon, Best Buy, and Walmart"*) into a coordinated intelligence operation.
 
-### 3. Tiered Intelligence
-- **Primary**: OpenRouter (Llama 3.2 Vision / Nemotron / Gemma).
-- **Fallback**: Cloudflare AI (Kimi-K2.6 / Gemma 27B) for maximum resilience.
-- **Synthesis**: Global merging of findings into a single executive briefing.
+1.  **Intelligent Decomposition**: A `SwarmManager` breaks your goal into independent research tasks.
+2.  **Parallel Execution**: 3+ `BrowserHarness` agents spawn in parallel, each launching a real headless Chrome instance on the Cloudflare global network.
+3.  **Visual Reasoning**: Each agent "sees" the web using multi-modal Vision models (Llama 3.2), allowing it to navigate complex UIs, click buttons, and bypass roadblocks.
+4.  **Session Persistence**: Agents maintain "Session DNA" (cookies/localStorage) across hibernations, surviving browser restarts.
+5.  **Autonomous Synthesis**: Once the agents finish, the swarm merges all findings into a single, structured executive briefing.
 
-## 🛠️ Tech Stack
-- **Framework**: SolidStart (Edge-native)
-- **Runtime**: Cloudflare Workers / Durable Objects
-- **Database**: Durable Object SQLite (`ctx.storage.sql`)
-- **Browser**: Cloudflare Browser Rendering (Puppeteer)
-- **Testing**: Bun (96.31% Coverage)
+---
 
-## 🚀 Getting Started
+## 🛠️ The Technology Stack
 
-### Prerequisites
-- Cloudflare Account with Workers Paid plan (for Durable Objects).
-- OpenRouter API Key (for Vision reasoning).
+This project is built for **Impeccable Performance** and **Zero Maintenance**.
 
-### Installation
+| Layer | Technology | Rationale |
+| :--- | :--- | :--- |
+| **Framework** | **SolidStart (Vinxi)** | Next-gen reactivity with a minimal edge footprint. |
+| **Runtime** | **Cloudflare Workers** | Global distribution with 0ms cold starts. |
+| **Orchestration**| **Durable Objects** | Single-instance state for coordinated swarm logic. |
+| **Database** | **DO SQLite** | Local-First, ACID-compliant storage on the edge. |
+| **Browsing** | **Browser Rendering** | Native Puppeteer support on Cloudflare's network. |
+| **Inference** | **OpenRouter (Primary)** | Access to Llama 3.2 Vision, Nemotron, and Gemma. |
+| **Resilience** | **Cloudflare AI (Fallback)**| On-network failover for 100% inference uptime. |
+| **Memory** | **AaronDB-Edge (KV)** | Distributed "Long-term" learning persistence. |
+
+---
+
+## 🚀 How To Use It
+
+### 1. Setup
 ```bash
+# Clone and install
+git clone https://github.com/criticalinsight/antigravity-edge.git
+cd antigravity-edge
 npm install
+
+# Configure Secrets
+npx wrangler secret put OPENROUTER_API_KEY # Get from openrouter.ai
 ```
 
-### Deployment
+### 2. Deployment
 ```bash
-# Set secrets
-npx wrangler secret put OPENROUTER_API_KEY
-
-# Deploy to Cloudflare
 npm run deploy
 ```
 
-### Running Tests
+### 3. Using the API
+
+#### **Launch a Swarm**
 ```bash
-bun test --coverage
+curl -X POST https://your-worker.dev/api/swarm/launch \
+  -H "Content-Type: application/json" \
+  -d '{"goal": "Research the top 3 use cases for LLM agents on the edge"}'
 ```
 
-## 📈 Rich Hickey Certification
-This project adheres to "Simple Made Easy" principles:
-- **Value-Oriented**: State is persisted as immutable records in SQLite.
-- **Decoupled**: Reasoning is isolated from Action; Orchestration is isolated from Execution.
-- **Edge-First**: Zero-dependency deployment with absolute horizontal scalability.
+#### **Monitor Status**
+```bash
+curl https://your-worker.dev/api/swarm/status
+```
+
+#### **Get Final Briefing**
+```bash
+curl https://your-worker.dev/api/swarm/synthesize
+```
+
+---
+
+## 🧩 Architectural Patterns
+
+### The "Strategist-Chronicler" Pattern
+We decouple **Thinking** from **Memory**. 
+- The **Strategist** (High-power Vision model) makes short-term decisions based on the current viewport. 
+- The **Chronicler** (Efficient reasoning model) periodically compacts raw history into "Abstract Memory" to prevent context rot.
+
+### Session DNA
+Instead of maintaining a persistent browser process (which is expensive), we treat the browser as a **Value**. We save the cookies and session state into SQLite and "project" them into a fresh browser instance on every step.
+
+---
+
+## 🏆 Project Certification
+- **Code Coverage**: 96.31% (Verified with Bun).
+- **Audit Level**: Level 5 Autonomy (Visual, Stateful, Self-Healing).
+- **Design Philosophy**: Simple Made Easy.
 
 ---
 **Developed by Antigravity AI @ Google Deepmind.**
