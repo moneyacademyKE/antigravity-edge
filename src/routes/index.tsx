@@ -8,9 +8,21 @@ const SKILLS = [
   { id: "polish", name: "Polish", desc: "Final quality pass", icon: "✨" },
   { id: "overdrive", name: "Overdrive", desc: "Push past conventional limits", icon: "⚡" },
   { id: "animate", name: "Animate", desc: "Micro-interactions & motion", icon: "🎭" },
+  { id: "adapt", name: "Adapt", desc: "Cross-platform adaptation", icon: "📱" },
+  { id: "arrange", name: "Arrange", desc: "Visual rhythm & hierarchy", icon: "🍱" },
+  { id: "audit", name: "Audit", desc: "Accessibility & performance", icon: "📋" },
+  { id: "bolder", name: "Bolder", desc: "Amplify visual impact", icon: "🔥" },
+  { id: "clarify", name: "Clarify", desc: "Improve UX copy clarity", icon: "💬" },
+  { id: "colorize", name: "Colorize", desc: "Strategic color & gradients", icon: "🎨" },
   { id: "critique", name: "Critique", desc: "UX effectiveness audit", icon: "🔍" },
   { id: "delight", name: "Delight", desc: "Moments of joy", icon: "🎁" },
+  { id: "extract", name: "Extract", desc: "Reusable components & tokens", icon: "📦" },
+  { id: "normalize", name: "Normalize", desc: "Match design system scales", icon: "📏" },
+  { id: "onboard", name: "Onboard", desc: "First-time user experience", icon: "🗺️" },
   { id: "optimize", name: "Optimize", desc: "Performance & efficiency", icon: "🚀" },
+  { id: "quieter", name: "Quieter", desc: "Minimalist tone-down", icon: "🤫" },
+  { id: "typeset", name: "Typeset", desc: "Typography polish", icon: "🔡" },
+  { id: "frontend-design", name: "Frontend Design", desc: "Production-grade interfaces", icon: "💻" },
 ];
 
 export default function Home() {
