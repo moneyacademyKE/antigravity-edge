@@ -8,3 +8,7 @@
 ## Edge AI Inference
 - **Swarm Inference**: Integrating `@cloudflare/ai` (`env.AI`) natively into the Edge Worker transforms the IDE into a global swarm. Inference happens closest to the user without external round-trips to vendor APIs like OpenAI or Anthropic, ensuring extreme low latency for "Vibe Coding".
 - **Mixture of Experts (MoE)**: By migrating to models like Gemma 4 26B (A4B), we leverage massive context windows (256k) and deep reasoning ("thinking" modes) while only activating a fraction of the parameters (4B) at the edge, perfectly balancing Power and Speed.
+
+## Frontend & Composition
+- **Isomorphic Routing**: Using SolidStart v1 with Vinxi allows us to treat the UI and the AI Swarm as a single, unified codebase. The API routes and UI components share types and logic, drastically reducing "accidental complexity".
+- **Nitro Adapters**: Deploying to `cloudflare_module` ensures that our entire dashboard is compiled into a single V8 isolate script, maximizing deployment speed and minimizing worker startup latency.

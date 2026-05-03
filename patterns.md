@@ -12,3 +12,6 @@ This isolates side effects and ensures skills can be executed headlessly by othe
 
 ## Edge Inference Pattern
 Rather than constructing complex local HTTP clients to talk to LLMs, the Cloudflare Worker runtime natively injects the `env.AI` binding. We wrap this in an `invokeLLM` pure function that takes a system prompt (representing the "Skill") and the user input. This pattern radically simplifies API composition—turning prompting into standard function calls.
+
+## Glass Dashboard Pattern
+The frontend is built using Vanilla CSS with CSS Variables for theme consistency. It leverages `backdrop-filter` and high-transparency panels to create a "glassmorphism" effect that feels modern and premium. Interactions are managed by SolidJS signals, ensuring that the UI reflects the state of the Edge Swarm in real-time with minimal overhead.

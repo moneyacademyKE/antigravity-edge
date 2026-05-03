@@ -1,10 +1,12 @@
 name = "antigravity-edge"
 compatibility_date = "2024-04-03"
+main = ".output/server/index.mjs"
+compatibility_flags = ["nodejs_compat"]
 
 # Bind a KV Namespace for AaronDB-Edge to use as the Fractal Memory
 [[kv_namespaces]]
 binding = "AARONDB_KV"
-id = "mock-id-for-dev"
+id = "fe542a1ef83d46aab4fd03252ad67275"
 
 # Bind Cloudflare AI for Edge-Native Inference
 [ai]
