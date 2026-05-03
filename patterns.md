@@ -1,0 +1,11 @@
+# Antigravity Edge Patterns
+
+## Distributed Brain Pattern
+Instead of reading configuration from local files (`fs.readFile`), the agent queries a distributed KV namespace (`aarondb.get()`). This pattern guarantees that the agent's memory is globally available across all edge locations simultaneously, preventing state drift.
+
+## Pure Skill Execution Pattern
+Skills are implemented as HTTP API routes (`src/routes/api/skill.ts`).
+1. **Input**: A stateless HTTP POST request containing the skill name and parameters.
+2. **Context**: Environment variables (like the KV binding) are injected by the Cloudflare runtime.
+3. **Output**: A JSON response representing the transformation.
+This isolates side effects and ensures skills can be executed headlessly by other agents or Webhooks.
