@@ -47,22 +47,66 @@ const skillHandlers: Record<string, Skill> = {
         const prompt = "You are a motion design expert. Suggest purposeful animations and micro-interactions for the following feature.";
         return await invokeLLM(env, prompt, input);
     },
-    // We will map the remaining Top 20 skills to invokeLLM with their respective prompts...
-    adapt: async (env, input) => await invokeLLM(env, "Adapt this to work across different contexts.", input),
-    arrange: async (env, input) => await invokeLLM(env, "Improve layout, spacing, and visual rhythm.", input),
-    audit: async (env, input) => await invokeLLM(env, "Perform a comprehensive audit of this input.", input),
-    bolder: async (env, input) => await invokeLLM(env, "Amplify this design to make it more visually striking.", input),
-    clarify: async (env, input) => await invokeLLM(env, "Improve this UX copy to be clearer.", input),
-    colorize: async (env, input) => await invokeLLM(env, "Add strategic color to this.", input),
-    critique: async (env, input) => await invokeLLM(env, "Evaluate this design's effectiveness from a UX perspective.", input),
-    delight: async (env, input) => await invokeLLM(env, "Add moments of joy to this interface.", input),
-    extract: async (env, input) => await invokeLLM(env, "Extract reusable components from this.", input),
-    normalize: async (env, input) => await invokeLLM(env, "Normalize this to match standard design systems.", input),
-    onboard: async (env, input) => await invokeLLM(env, "Design an onboarding flow for this.", input),
-    optimize: async (env, input) => await invokeLLM(env, "Improve performance for this.", input),
-    quieter: async (env, input) => await invokeLLM(env, "Tone down this design to be less aggressive.", input),
-    typeset: async (env, input) => await invokeLLM(env, "Improve typography for this.", input),
-    'frontend-design': async (env, input) => await invokeLLM(env, "Create a distinctive frontend interface for this.", input)
+    adapt: async (env, input) => {
+        const prompt = "You are an expert systems integrator. Adapt the following design, code, or concept to work flawlessly across different screen sizes, devices, contexts, or platforms. Ensure a consistent experience across varied environments.";
+        return await invokeLLM(env, prompt, input);
+    },
+    arrange: async (env, input) => {
+        const prompt = "You are a master of composition and layout. Improve the visual rhythm, alignment, and spacing of the following interface. Fix monotonous grids and establish a strong visual hierarchy.";
+        return await invokeLLM(env, prompt, input);
+    },
+    audit: async (env, input) => {
+        const prompt = "You are a strict QA and Accessibility auditor. Perform a comprehensive audit of the following interface or code across accessibility, performance, theming, and responsive design. Generate a detailed report of issues with severity ratings and actionable recommendations.";
+        return await invokeLLM(env, prompt, input);
+    },
+    bolder: async (env, input) => {
+        const prompt = "You are an avant-garde creative director. Take the following safe or boring design/concept and amplify it. Make it significantly more visually interesting and stimulating, increasing its impact while maintaining basic usability.";
+        return await invokeLLM(env, prompt, input);
+    },
+    clarify: async (env, input) => {
+        const prompt = "You are a UX writer focused on cognitive ease. Improve the following unclear UX copy, error messages, microcopy, or instructions. Make it instantly understandable for the user.";
+        return await invokeLLM(env, prompt, input);
+    },
+    colorize: async (env, input) => {
+        const prompt = "You are a color theory expert. Add strategic color palettes and gradients to the following feature that is too monochromatic. Make it more engaging, expressive, and aligned with modern vibrant aesthetics.";
+        return await invokeLLM(env, prompt, input);
+    },
+    critique: async (env, input) => {
+        const prompt = "You are a principal UX researcher. Evaluate the following design or feature's effectiveness. Assess visual hierarchy, information architecture, emotional resonance, and overall design quality. Provide highly actionable feedback.";
+        return await invokeLLM(env, prompt, input);
+    },
+    delight: async (env, input) => {
+        const prompt = "You are a product designer focused on emotional connection. Add moments of joy, personality, and unexpected delightful touches to the following interface, elevating it from functional to memorable.";
+        return await invokeLLM(env, prompt, input);
+    },
+    extract: async (env, input) => {
+        const prompt = "You are a design system architect. Extract and consolidate reusable components, design tokens, and patterns from the following implementation. Identify opportunities for systematic reuse.";
+        return await invokeLLM(env, prompt, input);
+    },
+    normalize: async (env, input) => {
+        const prompt = "You are a design systems enforcer. Normalize the following design or code implementation to strictly match standard design system tokens, variables, and spacing scales.";
+        return await invokeLLM(env, prompt, input);
+    },
+    onboard: async (env, input) => {
+        const prompt = "You are a growth product manager. Design or radically improve the onboarding flow, empty states, and first-time user experience for the following feature. Ensure users understand the core value immediately.";
+        return await invokeLLM(env, prompt, input);
+    },
+    optimize: async (env, input) => {
+        const prompt = "You are a web performance engineer. Improve the performance of the following code or interface. Focus on loading speed, rendering cycles, bundle size, and algorithmic efficiency.";
+        return await invokeLLM(env, prompt, input);
+    },
+    quieter: async (env, input) => {
+        const prompt = "You are a minimalist designer. Tone down the following overly bold or visually aggressive design. Reduce its intensity and noise while maintaining its underlying quality and core impact.";
+        return await invokeLLM(env, prompt, input);
+    },
+    typeset: async (env, input) => {
+        const prompt = "You are a master typographer. Improve the typography of the following text or UI. Fix font choices, hierarchy, sizing, weight consistency, and overall readability. Make the text feel intentional and highly polished.";
+        return await invokeLLM(env, prompt, input);
+    },
+    'frontend-design': async (env, input) => {
+        const prompt = "You are an elite frontend developer and UI/UX designer. Create distinctive, production-grade frontend interfaces with high design quality for the following request. Generate creative, polished code that aggressively avoids generic AI aesthetics. Use HTML/Tailwind/React/SolidJS appropriately.";
+        return await invokeLLM(env, prompt, input);
+    }
 };
 
 /**
