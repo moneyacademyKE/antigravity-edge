@@ -32,26 +32,41 @@ export default function Home() {
   const [status, setStatus] = createSignal("idle");
   const [activeSkill, setActiveSkill] = createSignal("");
   const [liveViewImg, setLiveViewImg] = createSignal<string | null>(null);
+  const [latency, setLatency] = createSignal<number | null>(null);
 
-  const connectHarness = () => {
+  onMount(() => {
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const ws = new WebSocket(`${protocol}//${window.location.host}/api/harness/ws`);
+    const socket = new WebSocket(`${protocol}//${window.location.host}/api/harness/ws`);
+    (window as any).harnessWS = socket;
     
-    ws.binaryType = "blob";
-    ws.onmessage = async (event) => {
+    let pingStart = 0;
+    const pingInterval = setInterval(() => {
+      if (socket.readyState === WebSocket.OPEN) {
+        pingStart = performance.now();
+        socket.send("ping");
+      }
+    }, 2000);
+
+    socket.onmessage = async (event) => {
+      if (event.data === "pong") {
+        setLatency(Math.round(performance.now() - pingStart));
+        return;
+      }
+      
       if (event.data instanceof Blob) {
         const url = URL.createObjectURL(event.data);
         setLiveViewImg(url);
       }
     };
-  };
+
+    return () => {
+      clearInterval(pingInterval);
+      socket.close();
+    };
+  });
 
   const triggerSkill = async (skillId: string) => {
     if (status() === "running") return;
-    
-    if (skillId === "browse") {
-      connectHarness();
-    }
     
     setStatus("running");
     setActiveSkill(skillId);
@@ -127,7 +142,13 @@ export default function Home() {
             >
               COPY
             </button>
-            <span class={`status-badge status-${status()}`}>{status()}</span>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+            <div style="font-size: 0.6rem; color: var(--text-secondary); background: rgba(255,255,255,0.05); padding: 0.2rem 0.5rem; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);">
+              EDGE: <span style="color: var(--accent-primary);">{latency() ? `${latency()}ms` : 'connecting...'}</span>
+            </div>
+            <div class={`status-badge status-${status()}`}>
+              {status().toUpperCase()}
+            </div>
           </div>
         </div>
         
@@ -137,15 +158,55 @@ export default function Home() {
 
         {liveViewImg() && (
           <div style="margin-top: 1rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--accent-primary); background: black;">
-            <div style="background: var(--accent-primary); color: black; font-size: 0.6rem; font-weight: 800; padding: 0.2rem 0.5rem; display: flex; justify-content: space-between;">
-              <span>LIVE VIEW [EDGE-REMOTE]</span>
-              <span>60 FPS</span>
+            <div style="background: var(--accent-primary); color: black; font-size: 0.6rem; font-weight: 800; padding: 0.2rem 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+              <span>LIVE VIEW [INTERACTIVE]</span>
+              <div style="display: flex; gap: 0.5rem;">
+                <button 
+                  onClick={() => fetch("/api/harness/pause")}
+                  style="background: black; color: white; border: none; font-size: 0.5rem; padding: 0.1rem 0.3rem; border-radius: 2px; cursor: pointer;"
+                >PAUSE</button>
+                <button 
+                  onClick={() => fetch("/api/harness/resume")}
+                  style="background: black; color: white; border: none; font-size: 0.5rem; padding: 0.1rem 0.3rem; border-radius: 2px; cursor: pointer;"
+                >RESUME</button>
+                <span style="margin-left: 0.5rem;">60 FPS</span>
+              </div>
             </div>
-            <img src={liveViewImg()!} style="width: 100%; display: block;" />
+            <img 
+              src={liveViewImg()!} 
+              style="width: 100%; display: block; cursor: crosshair;" 
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                // Send click to WebSocket
+                const ws = (window as any).harnessWS;
+                if (ws && ws.readyState === WebSocket.OPEN) {
+                  ws.send(JSON.stringify({ type: "click", x, y }));
+                }
+              }}
+            />
           </div>
         )}
 
-        <div style="margin-top: 0.5rem;">
+        <div style="margin-top: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <label style="font-size: 0.7rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Session History [SQLITE]</label>
+            <button 
+              onClick={async () => {
+                const res = await fetch("/api/harness/history");
+                const data = await res.json();
+                console.log("SQL History:", data);
+              }}
+              style="background: transparent; color: var(--accent-primary); border: 1px solid var(--accent-primary); font-size: 0.5rem; padding: 0.1rem 0.3rem; border-radius: 4px; cursor: pointer;"
+            >REFRESH</button>
+          </div>
+          <div style="font-size: 0.65rem; color: var(--text-secondary); background: rgba(255,255,255,0.03); border-radius: 8px; padding: 0.5rem; border: 1px solid rgba(255,255,255,0.05);">
+            Click Refresh to view the persistent SQL audit log from the edge.
+          </div>
+        </div>
+
+        <div style="margin-top: 1rem;">
           <label style="font-size: 0.7rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Input Context</label>
           <textarea 
             class="input-field" 

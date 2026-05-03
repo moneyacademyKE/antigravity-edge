@@ -21,9 +21,17 @@ binding = "BROWSER"
 name = "BROWSER_HARNESS"
 class_name = "BrowserHarness"
 
+[[durable_objects.bindings]]
+name = "SWARM_MANAGER"
+class_name = "SwarmManager"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["BrowserHarness"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["SwarmManager"]
 
 [vars]
 # Used for the global agent configuration
